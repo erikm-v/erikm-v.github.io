@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scuderia Graziani · The Supercar Gallery, Woolloomooloo</title>
+    <meta
+      name="description"
+      content="Sydney's luxury and exotic car dealership. Walk the Scuderia Graziani showroom on Crown Street, Woolloomooloo, in 3D."
+    />
+    <link rel="icon" href="/mock-scuderia-graziani/assets/sg-icon-B9YV-uWt.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Barlow:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="/mock-scuderia-graziani/assets/index-D_pEECap.js"></script>
+    <link rel="stylesheet" crossorigin href="/mock-scuderia-graziani/assets/index-Dr8zxMV1.css">
+  </head>
+  <body>
+    <div class="demo-banner" role="note">
+      Unofficial concept redesign. Not affiliated with this business. We built this as a pitch.
+    </div>
+
+    <header class="topbar" id="topbar">
+      <a class="brand" href="#top" aria-label="Scuderia Graziani, back to top">
+        <img src="/mock-scuderia-graziani/assets/wordmark-white-CdQFP9cj.svg" alt="Scuderia Graziani Cars &amp; Lifestyle" width="220" height="29" />
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#floor">The floor</a>
+        <a href="#arrivals">Arrivals</a>
+        <a href="#services">Consign &amp; sell</a>
+        <a href="#venue">Venue hire</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <a class="call-pill" href="tel:1300080388"><span>Call</span> 1300 080 388</a>
+    </header>
+
+    <main id="top">
+      <!-- ============ 3D SHOWROOM (scroll-driven walk) ============ -->
+      <section class="walk" id="floor" aria-label="3D walk through the Scuderia Graziani showroom">
+        <div class="stage" id="stage">
+          <img class="poster" id="poster" src="/mock-scuderia-graziani/assets/poster-CQ3oBff5.jpg" alt="The Scuderia Graziani showroom floor, rendered from their photos" />
+          <canvas id="gl" aria-hidden="true"></canvas>
+          <div class="stage-shade"></div>
+
+          <div class="hero-copy" id="heroCopy">
+            <p class="kicker">Benvenuto a Scuderia Graziani</p>
+            <h1>
+              The Supercar Gallery<br />
+              <em>on Crown Street.</em>
+            </h1>
+            <p class="lede">
+              Sydney's luxury &amp; exotic car dealership, where coffee is always fresh and familiar faces abound.
+            </p>
+            <div class="cta-row">
+              <button class="btn btn-red" id="startWalk" type="button">Walk the floor</button>
+              <a class="btn btn-ghost" href="#visit">90-94 Crown St, Woolloomooloo</a>
+            </div>
+            <p class="scroll-cue" aria-hidden="true"><span></span>Scroll to walk in</p>
+          </div>
+
+          <aside class="plaque" id="plaque" aria-live="polite" hidden>
+            <p class="plaque-index" id="plaqueIndex">01 / 06</p>
+            <p class="plaque-kicker" id="plaqueKicker"></p>
+            <h2 class="plaque-title" id="plaqueTitle"></h2>
+            <p class="plaque-spec" id="plaqueSpec"></p>
+            <figure class="plaque-proof" id="plaqueProof" hidden>
+              <img id="plaqueImg" alt="" />
+              <figcaption id="plaqueCap"></figcaption>
+            </figure>
+            <a class="plaque-link" href="#enquire">Ask Team SG what's on the floor this week</a>
+          </aside>
+
+          <ol class="walk-progress" id="walkProgress" aria-hidden="true"></ol>
+
+          <div class="stage-tools">
+            <button class="tool" id="exploreBtn" type="button">Explore freely</button>
+            <span class="loader" id="loader"><span id="loaderBar"></span><em id="loaderTxt">Loading showroom</em></span>
+          </div>
+
+          <div class="explore-ui" id="exploreUi" hidden>
+            <p>Drag to look around. Scroll or pinch to move. Tap a car to walk up to it.</p>
+            <button class="tool" id="exitExplore" type="button">Back to the tour</button>
+          </div>
+          <div class="hotspots" id="hotspots"></div>
+        </div>
+      </section>
+
+      <!-- ============ LATEST ARRIVALS (real listings) ============ -->
+      <section class="arrivals" id="arrivals">
+        <header class="sec-head">
+          <p class="kicker">Our latest</p>
+          <h2>Arrivals</h2>
+          <p>As listed on scuderiagraziani.com. Prices ex government charges.</p>
+        </header>
+        <div class="arrival-rail">
+          <article class="arrival">
+            <p class="arrival-year">2024</p>
+            <h3>Porsche 718 Boxster Style Edition</h3>
+            <p>Presented in Jet Black metallic paint with Black leather interior.</p>
+            <p class="arrival-price">$158,880</p>
+            <a href="#enquire" class="arrival-cta">Enquire</a>
+          </article>
+          <article class="arrival">
+            <p class="arrival-year">1967</p>
+            <h3>Shelby GT 500E "Supersnake"</h3>
+            <p>Classified by Carsales as a 1967 Ford Shelby. Ask Tony for the full story.</p>
+            <p class="arrival-price">$1,098,880</p>
+            <a href="#enquire" class="arrival-cta">Enquire</a>
+          </article>
+          <article class="arrival">
+            <p class="arrival-year">2023</p>
+            <h3>Bentley Continental GT V8</h3>
+            <p>Presented in the most striking colour scheme: Windsor Blue metallic with a two tone cabin.</p>
+            <p class="arrival-price">$414,990</p>
+            <a href="#enquire" class="arrival-cta">Enquire</a>
+          </article>
+          <a class="arrival arrival-all" href="https://www.scuderiagraziani.com" rel="noopener">
+            <span>View all cars</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ============ FAMILIAR FACES (real handover photos) ============ -->
+      <section class="faces" aria-labelledby="facesTitle">
+        <header class="sec-head sec-head-split">
+          <div>
+            <p class="kicker">Handed over on this floor</p>
+            <h2 id="facesTitle">Familiar faces abound</h2>
+          </div>
+          <p>
+            Every one of these was taken on the terrazzo at Crown Street. Aventadors, McLarens, a Cobra, a 488, a G63.
+            Same piazza, same coffee.
+          </p>
+        </header>
+        <div class="faces-track" id="facesTrack">
+          <figure><img loading="lazy" src="/mock-scuderia-graziani/assets/handover-aventador-sv-DAhRwy9U.jpg" alt="Lamborghini Aventador SV handover in the showroom" /></figure>
+          <figure><img loading="lazy" src="/mock-scuderia-graziani/assets/handover-mclaren-570s-H7GuCNcU.jpg" alt="White McLaren with doors up, handover in the showroom" /></figure>
+          <figure><img loading="lazy" src="/mock-scuderia-graziani/assets/handover-cobra-CKeFJVny.jpg" alt="Shelby Cobra handover in the showroom" /></figure>
+          <figure><img loading="lazy" src="/mock-scuderia-graziani/assets/handover-488-RkAFrEsp.jpg" alt="Red Ferrari 488 handover" /></figure>
+          <figure><img loading="lazy" src="/mock-scuderia-graziani/assets/handover-p1-Cp7i44IX.jpg" alt="McLaren wrapped in a red bow" /></figure>
+          <figure><img loading="lazy" src="/mock-scuderia-graziani/assets/handover-g63-2VwMJ2jX.jpg" alt="Mercedes G63 handover" /></figure>
+          <figure><img loading="lazy" src="/mock-scuderia-graziani/assets/handover-sv-family-yh5PnUZP.jpg" alt="Aventador SV with the Graziani family" /></figure>
+          <figure><img loading="lazy" src="/mock-scuderia-graziani/assets/handover-huracan-BmLwI5M4.jpg" alt="White Lamborghini Huracan handover" /></figure>
+          <figure><img loading="lazy" src="/mock-scuderia-graziani/assets/handover-vanquish-DK2qF-Oh.jpg" alt="Aston Martin Vanquish with a red bow" /></figure>
+          <figure><img loading="lazy" src="/mock-scuderia-graziani/assets/handover-gt3-B2gYADG2.jpg" alt="Porsche 911 GT3 handover" /></figure>
+          <figure><img loading="lazy" src="/mock-scuderia-graziani/assets/handover-bentayga-xzC5_NaV.jpg" alt="Bentley handover in the showroom" /></figure>
+          <figure><img loading="lazy" src="/mock-scuderia-graziani/assets/handover-mclaren-650s-M0sni4yH.jpg" alt="Orange McLaren 650S handover" /></figure>
+        </div>
+      </section>
+
+      <!-- ============ THE PIAZZA (heritage + real floor) ============ -->
+      <section class="piazza" id="piazza">
+        <div class="piazza-media">
+          <img class="pz-a" loading="lazy" src="/mock-scuderia-graziani/assets/heritage-piazza-Bc2Pd5oH.jpg" alt="The original piazza-style showroom with granite terrazzo floor" />
+          <img class="pz-b" loading="lazy" src="/mock-scuderia-graziani/assets/showroom-floor-DOTu1jbR.jpg" alt="The showroom today: SLS, Huracan Spyder and F40 on the terrazzo" />
+          <img class="pz-c" loading="lazy" src="/mock-scuderia-graziani/assets/heritage-press-D4nKE3dG.jpg" alt="Newspaper feature: A passion for fast cars" />
+        </div>
+        <div class="piazza-copy">
+          <p class="kicker">Some things haven't changed</p>
+          <h2>Today the piazza remains.</h2>
+          <p>
+            Located only minutes from the heart of Sydney's CBD, the Scuderia Graziani showroom was originally modelled on
+            an Italian Piazza with character filled granite terrazzo floors.
+          </p>
+          <p>
+            True to Tony Graziani's dreams, this is where lovers of fine cars and coffee continue to come and meet to view
+            some of the most beautiful cars available.
+          </p>
+          <blockquote>
+            <p>"Living well is your best revenge."</p>
+            <cite>Tony Graziani</cite>
+          </blockquote>
+          <ul class="facts">
+            <li><strong>30+</strong><span>years of luxury car sales</span></li>
+            <li><strong>Local &amp; overseas</strong><span>buyer database</span></li>
+            <li><strong>Trade-ins</strong><span>finance &amp; warranty offered</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ SERVICES ============ -->
+      <section class="services" id="services">
+        <header class="sec-head">
+          <p class="kicker">Prestige services</p>
+          <h2>Consign. Sell. Source.</h2>
+        </header>
+
+        <div class="consign">
+          <div class="consign-intro">
+            <h3>Consign your car</h3>
+            <p>
+              If you are looking at selling your car, consigning may be a great alternative method. Over the last 30 years
+              we have procured considerable market knowledge of supercars, grown a customer database made up of local and
+              overseas buyers and developed a marketing know-how, to get you the best price for your car, all while keeping
+              you in control of the process.
+            </p>
+            <a class="btn btn-red" href="#enquire" data-topic="Consign my car">Get a valuation</a>
+          </div>
+          <ol class="steps" id="steps">
+            <li>
+              <span class="step-n">01</span>
+              <h4>Enquire</h4>
+              <p>Submit your details to tell us the basics: year, make, model, and kilometres on the clock.</p>
+            </li>
+            <li>
+              <span class="step-n">02</span>
+              <h4>Valuation</h4>
+              <p>Team SG will contact you with an on-the-spot valuation, then arrange an inspection on a day and time that suits you.</p>
+            </li>
+            <li>
+              <span class="step-n">03</span>
+              <h4>Advertise</h4>
+              <p>Upon agreement of price, we commence marketing and showroom presentation, and keep you updated on our progress.</p>
+            </li>
+            <li>
+              <span class="step-n">04</span>
+              <h4>Sold</h4>
+              <p>As sad as it is, it's time to say goodbye! Sweetened with payment for the sale of your vehicle.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="duo">
+          <article class="duo-card">
+            <img loading="lazy" src="/mock-scuderia-graziani/assets/detail-keys-E_POL-5A.jpg" alt="Lamborghini 50th Anniversario keys on a carbon wing" />
+            <div>
+              <h3>Sell your car</h3>
+              <p>If you would like to sell your quality pre-loved motorcars, or wish to find your perfect Luxury or Sports Car, simply let us do the work for you.</p>
+              <a href="#enquire" data-topic="Sell my car">Start a conversation</a>
+            </div>
+          </article>
+          <article class="duo-card">
+            <img loading="lazy" src="/mock-scuderia-graziani/assets/sv-812-DJvHsULJ.jpg" alt="Ferrari 812 and Aventador SV parked in Sydney" />
+            <div>
+              <h3>Source your car</h3>
+              <p>You are at the stage of buying your first or next motor vehicle. Talk with the team about the car, plus options for financing and insurance.</p>
+              <a href="#enquire" data-topic="Source a car">Tell us what you're after</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ VENUE HIRE ============ -->
+      <section class="venue" id="venue">
+        <img class="venue-bg" loading="lazy" src="/mock-scuderia-graziani/assets/venue-night-HfA6TSnh.jpg" alt="An evening event on the showroom floor among the cars" />
+        <div class="venue-copy">
+          <p class="kicker">Venue hire</p>
+          <h2>Granite terrazzo flooring bathed in motoring history.</h2>
+          <p>
+            Located within arm's length of Sydney CBD, the showroom is the ideal venue for corporate events and for those who
+            wish to offer a diverse and memorable experience to their guests. Imagine hosting an event surrounded by
+            performance, luxury and highly sought after collectable cars.
+          </p>
+          <p class="venue-past">Past nights: The Art of Cars with RIOCAM · Ultimate Driving Tours launches · Art &amp; Lifestyle evenings</p>
+          <a class="btn btn-light" href="#enquire" data-topic="Venue hire">Book your next function</a>
+        </div>
+      </section>
+
+      <!-- ============ TEAM SG ============ -->
+      <section class="team" id="team">
+        <header class="sec-head sec-head-split">
+          <div>
+            <p class="kicker">"Scuderia" means team</p>
+            <h2>Meet Team SG</h2>
+          </div>
+          <p>
+            Tony is joined by his two children, Stefania and Gianpaolo, who both bring a unique direction to the dealership.
+          </p>
+        </header>
+        <div class="team-grid">
+          <article class="person">
+            <img loading="lazy" src="/mock-scuderia-graziani/assets/team-tony-DwzBhoCt.jpg" alt="Tony Graziani" />
+            <h3>Tony Graziani</h3>
+            <p class="role">Director</p>
+            <a href="tel:+61411389938">+61 411 389 938</a>
+            <a href="mailto:tony@scuderiagraziani.com">tony@scuderiagraziani.com</a>
+          </article>
+          <article class="person">
+            <img loading="lazy" src="/mock-scuderia-graziani/assets/team-gianpaolo-YgaiOyd6.jpg" alt="Gianpaolo Graziani" />
+            <h3>Gianpaolo Graziani</h3>
+            <p class="role">Senior Sales Manager</p>
+            <a href="tel:+61411590041">+61 411 590 041</a>
+            <a href="mailto:gianpaolo@scuderiagraziani.com">gianpaolo@scuderiagraziani.com</a>
+          </article>
+          <article class="person">
+            <img loading="lazy" src="/mock-scuderia-graziani/assets/team-stefania-B9JbbBEx.jpg" alt="Stefania Graziani" />
+            <h3>Stefania Graziani</h3>
+            <p class="role">Operations &amp; Marketing</p>
+            <a href="tel:+61411590040">+61 411 590 040</a>
+            <a href="mailto:stefania@scuderiagraziani.com">stefania@scuderiagraziani.com</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ VISIT + ENQUIRE ============ -->
+      <section class="visit" id="visit">
+        <div class="visit-photo">
+          <img loading="lazy" src="/mock-scuderia-graziani/assets/facade-saturday-Y2q1uADD.jpg" alt="Scuderia Graziani frontage on Crown Street with cars lined up outside" />
+        </div>
+        <div class="visit-info">
+          <p class="kicker">Don't just drive, make a statement.</p>
+          <h2>90-94 Crown Street,<br />Woolloomooloo NSW 2011</h2>
+          <dl class="hours">
+            <div><dt>Monday to Saturday</dt><dd>9am to 6pm</dd></div>
+            <div><dt>Sunday &amp; public holidays</dt><dd>Closed</dd></div>
+          </dl>
+          <div class="cta-row">
+            <a class="btn btn-red" href="tel:1300080388">1300 080 388</a>
+            <a class="btn btn-dark" href="https://maps.google.com/?q=90-94+Crown+Street+Woolloomooloo+NSW+2011" rel="noopener">Directions</a>
+          </div>
+        </div>
+        <form class="enquire" id="enquire" onsubmit="event.preventDefault(); this.classList.add('sent');">
+          <h3>Send an enquiry</h3>
+          <label>Topic
+            <select id="topic" name="topic">
+              <option>Buying a car</option>
+              <option>Consign my car</option>
+              <option>Sell my car</option>
+              <option>Source a car</option>
+              <option>Venue hire</option>
+            </select>
+          </label>
+          <label>Full name<input name="name" autocomplete="name" required /></label>
+          <label>Phone number<input name="phone" type="tel" autocomplete="tel" /></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+          <label>Message<textarea name="message" rows="3"></textarea></label>
+          <button class="btn btn-red" type="submit">Send enquiry</button>
+          <p class="sent-msg">Demo only. On the real site this goes straight to Team SG.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <img src="/mock-scuderia-graziani/assets/sg-badge-Z4-yTLQi.svg" alt="" width="56" height="56" />
+      <div>
+        <p>AG Family Enterprises Pty Ltd T/As Scuderia Graziani Cars &amp; Lifestyle, MD097919.</p>
+        <p class="disclaimer">Unofficial concept redesign. Not affiliated with this business. We built this as a pitch.</p>
+        <p class="credits">
+          Showroom reconstructed in Blender from Scuderia Graziani's own photos. Vehicles shown are concept display models, not
+          current stock. 3D models (CC BY 4.0, via Sketchfab):
+          "2021 Ducati Panigale V4 SP" by Gratisphile ·
+          "Ferrari SF90 XX" by vecarz ·
+          "2020 Lamborghini Aventador SVJ Roadster" by Ddiaz Design ·
+          "Ferrari F40" by Black Snow ·
+          "Porsche GT3 RS" by Black Snow ·
+          "McLaren 765LT" by Zain Jafar. Paint colours changed on some.
+        </p>
+      </div>
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,165 @@
+{
+  "_note": "Blender coords (Z up, metres). Hall: x -7..7, y 0 (Crown St glass) .. 28 (back). yaw deg about Z; yaw 0 = vehicle front faces the street (-Y).",
+  "hall": {
+    "x0": -7,
+    "x1": 7,
+    "y0": 0,
+    "y1": 28,
+    "h": 3.6
+  },
+  "vehicles": [
+    {
+      "id": "ducati",
+      "model": "ducati",
+      "x": -4.4,
+      "y": 5.0,
+      "yaw": 40,
+      "plinth": true,
+      "paint": null
+    },
+    {
+      "id": "sf90",
+      "model": "sf90",
+      "x": -4.4,
+      "y": 9.6,
+      "yaw": 40,
+      "paint": "rosso"
+    },
+    {
+      "id": "svj",
+      "model": "svj",
+      "x": -4.4,
+      "y": 14.0,
+      "yaw": 40,
+      "paint": "blu"
+    },
+    {
+      "id": "f40",
+      "model": "f40",
+      "x": -4.4,
+      "y": 18.4,
+      "yaw": 40,
+      "paint": null
+    },
+    {
+      "id": "mcl-b",
+      "model": "mclaren765",
+      "x": -4.4,
+      "y": 22.8,
+      "yaw": 40,
+      "paint": "papaya"
+    },
+    {
+      "id": "gt3rs",
+      "model": "gt3rs",
+      "x": 4.4,
+      "y": 5.6,
+      "yaw": -40,
+      "paint": "chalk"
+    },
+    {
+      "id": "mclaren",
+      "model": "mclaren765",
+      "x": 4.4,
+      "y": 10.0,
+      "yaw": -40,
+      "paint": null
+    },
+    {
+      "id": "svj-b",
+      "model": "svj",
+      "x": 4.4,
+      "y": 14.4,
+      "yaw": -40,
+      "paint": "arancio"
+    },
+    {
+      "id": "gt3rs-c",
+      "model": "gt3rs",
+      "x": 4.4,
+      "y": 18.8,
+      "yaw": -40,
+      "paint": "shark"
+    },
+    {
+      "id": "svj-c",
+      "model": "svj",
+      "x": 4.4,
+      "y": 23.2,
+      "yaw": -40,
+      "paint": "verde"
+    }
+  ],
+  "paints": {
+    "blu": {
+      "color": [
+        0.01,
+        0.06,
+        0.35
+      ],
+      "metal": 0.6,
+      "rough": 0.25
+    },
+    "arancio": {
+      "color": [
+        0.85,
+        0.2,
+        0.01
+      ],
+      "metal": 0.4,
+      "rough": 0.22
+    },
+    "verde": {
+      "color": [
+        0.22,
+        0.6,
+        0.02
+      ],
+      "metal": 0.4,
+      "rough": 0.22
+    },
+    "papaya": {
+      "color": [
+        0.95,
+        0.3,
+        0.0
+      ],
+      "metal": 0.3,
+      "rough": 0.22
+    },
+    "shark": {
+      "color": [
+        0.0,
+        0.16,
+        0.5
+      ],
+      "metal": 0.25,
+      "rough": 0.25
+    },
+    "rosso": {
+      "color": [
+        0.5,
+        0.006,
+        0.008
+      ],
+      "metal": 0.15,
+      "rough": 0.2
+    },
+    "chalk": {
+      "color": [
+        0.6,
+        0.6,
+        0.58
+      ],
+      "metal": 0.0,
+      "rough": 0.25
+    }
+  },
+  "paint_materials": {
+    "svj": "A_CAR_PAINT",
+    "mclaren765": "car_paint",
+    "gt3rs": "TwiXeR_992_carPaint.003",
+    "f40": "material",
+    "sf90": "PLASTIC_INT_4"
+  }
+}
