@@ -85,10 +85,6 @@
   },
   "paint_materials": {
     "svj": "A_CAR_PAINT",
-    "mclaren765": "car_paint",
-    "gt3rs": "TwiXeR_992_carPaint.003",
-    "f40": "material",
-    "sf90": "PLASTIC_INT_4",
-    "ferrari458": "Body_Color"
+    "f40": "material"
   }
 }
