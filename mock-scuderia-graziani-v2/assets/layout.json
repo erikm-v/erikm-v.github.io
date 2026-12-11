@@ -1,0 +1,94 @@
+{
+  "_note": "v2: paints and which glTF material is the body paint, per model. The showroom (cars.js) and the coast (coast.js) both read this.",
+  "paints": {
+    "blu": {
+      "color": [
+        0.01,
+        0.06,
+        0.35
+      ],
+      "metal": 0.6,
+      "rough": 0.25
+    },
+    "arancio": {
+      "color": [
+        0.85,
+        0.2,
+        0.01
+      ],
+      "metal": 0.4,
+      "rough": 0.22
+    },
+    "verde": {
+      "color": [
+        0.22,
+        0.6,
+        0.02
+      ],
+      "metal": 0.4,
+      "rough": 0.22
+    },
+    "papaya": {
+      "color": [
+        0.95,
+        0.3,
+        0.0
+      ],
+      "metal": 0.3,
+      "rough": 0.22
+    },
+    "shark": {
+      "color": [
+        0.0,
+        0.16,
+        0.5
+      ],
+      "metal": 0.25,
+      "rough": 0.25
+    },
+    "rosso": {
+      "color": [
+        0.5,
+        0.006,
+        0.008
+      ],
+      "metal": 0.15,
+      "rough": 0.2
+    },
+    "chalk": {
+      "color": [
+        0.6,
+        0.6,
+        0.58
+      ],
+      "metal": 0.0,
+      "rough": 0.25
+    },
+    "giallo": {
+      "color": [
+        0.82,
+        0.5,
+        0.0
+      ],
+      "metal": 0.35,
+      "rough": 0.2
+    },
+    "nero": {
+      "color": [
+        0.008,
+        0.008,
+        0.01
+      ],
+      "metal": 0.5,
+      "rough": 0.2
+    }
+  },
+  "paint_materials": {
+    "svj": "A_CAR_PAINT",
+    "mclaren765": "car_paint",
+    "gt3rs": "TwiXeR_992_carPaint.003",
+    "f40": "material",
+    "sf90": "PLASTIC_INT_4",
+    "ferrari458": "Body_Color"
+  }
+}

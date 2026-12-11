@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en-AU" class="booting">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scuderia Graziani · The Supercar Gallery, Woolloomooloo</title>
+    <meta
+      name="description"
+      content="Sydney's luxury and exotic car dealership. See the cars of the Scuderia Graziani showroom on Crown Street, Woolloomooloo, in 3D, one at a time, and take one for a drive down the Amalfi coast."
+    />
+    <link rel="icon" href="/mock-scuderia-graziani-v2/assets/sg-icon-B9YV-uWt.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="/mock-scuderia-graziani-v2/assets/main--V2cKbVE.js"></script>
+    <link rel="stylesheet" crossorigin href="/mock-scuderia-graziani-v2/assets/main-ClfLml4J.css">
+  </head>
+  <body>
+    <div class="boot" id="boot" role="status" aria-live="polite">
+      <img src="/mock-scuderia-graziani-v2/assets/sg-badge-Z4-yTLQi.svg" alt="" width="56" height="56" />
+      <img class="boot-mark" src="/mock-scuderia-graziani-v2/assets/wordmark-white-CdQFP9cj.svg" alt="Scuderia Graziani" width="200" height="26" />
+      <div class="boot-bar" aria-hidden="true"><span id="bootBar"></span></div>
+      <p id="bootTxt">Opening the showroom</p>
+    </div>
+    <div class="demo-banner" role="note">
+      Unofficial concept redesign. Not affiliated with this business. We built this as a pitch.
+    </div>
+
+    <header class="topbar" id="topbar">
+      <nav class="nav nav-l" aria-label="Main">
+        <a href="#floor">The showroom</a>
+        <a href="#stock">Stock</a>
+        <a href="#floor" data-drive-one>Drive one</a>
+      </nav>
+      <a class="brand" href="#top" aria-label="Scuderia Graziani, back to top">
+        <img src="/mock-scuderia-graziani-v2/assets/wordmark-white-CdQFP9cj.svg" alt="Scuderia Graziani Cars &amp; Lifestyle" width="220" height="29" />
+      </a>
+      <nav class="nav nav-r" aria-label="More">
+        <a href="#watches">Watches</a>
+        <a href="#services">Consign</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <a class="call-pill" href="tel:1300080388">1300 080 388</a>
+    </header>
+
+    <main id="top">
+      <!-- 3D showroom: one car at a time -->
+      <section class="walk showroom" id="floor" aria-label="3D showroom: one car at a time">
+        <div class="stage" id="stage">
+          <img class="poster" id="poster" src="/mock-scuderia-graziani-v2/assets/poster-ByayG7UL.jpg" alt="A Ferrari SF90 on the polished terrazzo of the Scuderia Graziani showroom, rendered from the brief" />
+          <canvas id="gl" aria-hidden="true"></canvas>
+          <div class="stage-shade"></div>
+
+          <div class="hero-copy" id="heroCopy">
+            <p class="eyebrow">Benvenuto a Scuderia Graziani</p>
+            <h1>The Supercar Gallery on Crown Street</h1>
+            <p class="lede">Sydney's luxury &amp; exotic car dealership, where coffee is always fresh and familiar faces abound.</p>
+          </div>
+
+          <aside class="car-panel" id="carPanel" aria-live="polite">
+            <p class="car-index" id="carIndex">01 / 07</p>
+            <p class="plaque-kicker" id="carKicker"></p>
+            <h2 class="plaque-title" id="carTitle"></h2>
+            <p class="plaque-spec" id="carSpec"></p>
+            <div class="car-actions">
+              <button class="btn btn-drive" id="driveNow" type="button"><span>Drive now</span></button>
+              <a class="link" href="#enquire" id="driveEnquireLink" data-topic="Buying a car">Enquire</a>
+            </div>
+          </aside>
+
+          <div class="car-nav" role="group" aria-label="Choose a car">
+            <button type="button" class="car-arrow" id="carPrev" aria-label="Previous car"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+            <div class="car-list" id="carList"></div>
+            <button type="button" class="car-arrow" id="carNext" aria-label="Next car"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+          </div>
+
+          <p class="look-hint" id="lookHint">Click the car to look around</p>
+          <button class="tool reset-view" id="resetView" type="button">Reset view</button>
+          <div class="stage-tools"><span class="loader" id="loader"><span id="loaderBar"></span><em id="loaderTxt">Loading showroom</em></span></div>
+
+          <div class="drive-ui" id="driveUi" hidden>
+            <div class="drive-left">
+              <p class="drive-now"><span id="driveName"></span>Strada Statale 163 · Costiera Amalfitana</p>
+              <div class="drive-cams" id="driveCams" role="group" aria-label="Camera">
+                <button type="button" data-cam="drone" class="on">Drone</button>
+                <button type="button" data-cam="chase">Chase</button>
+                <button type="button" data-cam="cockpit">Cockpit</button>
+                <button type="button" data-cam="wheel">Wheel</button>
+                <button type="button" data-cam="aerial">Aerial</button>
+                <button type="button" data-cam="roadside">Roadside</button>
+                <button type="button" data-cam="auto">Auto</button>
+              </div>
+            </div>
+            <div class="drive-actions">
+              <a class="link" href="#enquire" data-topic="Buying a car" id="driveEnquire">Enquire about this car</a>
+              <button class="tool" id="driveBack" type="button">Back to the showroom</button>
+            </div>
+          </div>
+          <p class="drive-wait">Starting the engine</p>
+          <div class="hotspots" id="hotspots"></div>
+          <div class="dip" id="dip"></div>
+          <div class="veil" id="veil"></div>
+        </div>
+      </section>
+
+      <!-- Overture -->
+      <section class="overture" id="about">
+        <p class="eyebrow" data-r>Since Tony Graziani opened the doors</p>
+        <p class="statement" data-r="1">
+          Originally modelled on an Italian piazza, with character filled granite terrazzo floors. Lovers of fine cars and
+          coffee still come here to meet, and to view some of the most beautiful cars available.
+        </p>
+        <dl class="figures" data-r="2">
+          <div><dt>30+</dt><dd>Years of luxury car sales</dd></div>
+          <div><dt>Local &amp; overseas</dt><dd>Buyer database</dd></div>
+          <div><dt>Trade-ins welcome</dt><dd>Finance &amp; warranty offered</dd></div>
+        </dl>
+      </section>
+
+      <!-- Stock -->
+      <section class="stock" id="stock">
+        <header class="head head-row">
+          <div>
+            <p class="eyebrow" data-r>In the showroom now</p>
+            <h2 data-r="1">Current stock</h2>
+          </div>
+          <div class="chips" id="stockChips" role="group" aria-label="Filter by make" data-r="2">
+            <button type="button" class="on" data-make="all">All</button>
+            <button type="button" data-make="ferrari">Ferrari</button>
+            <button type="button" data-make="porsche">Porsche</button>
+            <button type="button" data-make="lamborghini">Lamborghini</button>
+            <button type="button" data-make="mclaren">McLaren</button>
+            <button type="button" data-make="rolls">Rolls-Royce</button>
+            <button type="button" data-make="other">More</button>
+          </div>
+        </header>
+        <ul class="cars" id="cars">
+          <li class="car" data-make="ferrari">
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26474343/2023-ferrari-sf90-stradale-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/13-0-DBFuvAHz.jpg" alt="2023 Ferrari SF90 Stradale, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/13-1-C-qTQEYu.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">Ferrari</p>
+              <h3>SF90 Stradale</h3>
+              <p class="car-det">2023 · 1,220 km · Red · Automatic</p>
+              <p class="car-price">$832,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="mclaren">
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26533158/2022-mclaren-765lt-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/05-0-DD9a2DVa.jpg" alt="2022 McLaren 765LT, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/05-1-DU8s_F8a.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">McLaren</p>
+              <h3>765LT</h3>
+              <p class="car-det">2022 · 40 km · Chicane · Automatic</p>
+              <p class="car-price">$818,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="porsche">
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26509653/2024-porsche-911-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/07-0-CXQ5-jft.jpg" alt="2024 Porsche 911 GT3 RS 992, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/07-1-Dpo81v2o.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">Porsche</p>
+              <h3>911 GT3 RS 992</h3>
+              <p class="car-det">2024 · 1,950 km · Black · Automatic</p>
+              <p class="car-price">$798,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="ferrari">
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26433138/2024-ferrari-purosangue-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/19-0-DQcgsJfH.jpg" alt="2024 Ferrari Purosangue, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/19-1-KbtRPsJl.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">Ferrari</p>
+              <h3>Purosangue</h3>
+              <p class="car-det">2024 · 7,385 km · Red · Automatic</p>
+              <p class="car-price">$768,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="rolls">
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26387345/2021-rolls-royce-cullinan-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/21-0-BynwYeN5.jpg" alt="2021 Rolls-Royce Cullinan, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/21-1-BCSwDYFA.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">Rolls-Royce</p>
+              <h3>Cullinan</h3>
+              <p class="car-det">2021 · 16,500 km · Burnout Grey · Automatic</p>
+              <p class="car-price">$548,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="ferrari">
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26375690/2016-ferrari-488-spider-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/22-0-75f18Oot.jpg" alt="2016 Ferrari 488 Spider, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/22-1-gkEa1sXy.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">Ferrari</p>
+              <h3>488 Spider</h3>
+              <p class="car-det">2016 · 10,633 km · Rosso Corsa · Automatic</p>
+              <p class="car-price">$508,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="porsche">
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26566342/2025-porsche-911-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/02-0-Kdgx4k9H.jpg" alt="2025 Porsche 911 GT3 992 II, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/02-1-5Uw_MlMr.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">Porsche</p>
+              <h3>911 GT3 992 II</h3>
+              <p class="car-det">2025 · 11,750 km · Oak Green · Automatic</p>
+              <p class="car-price">$488,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="porsche">
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26496973/2021-porsche-911-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/08-0-CYkt8IYU.jpg" alt="2021 Porsche 911 Targa 4S Heritage Design Edition 992, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/08-1-Dt20CMN-.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">Porsche</p>
+              <h3>911 Targa 4S Heritage Design Edition 992</h3>
+              <p class="car-det">2021 · 3,771 km · Red · Automatic</p>
+              <p class="car-price">$428,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="mclaren">
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26571077/2016-mclaren-675lt-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/00-0-7fmlwJo-.jpg" alt="2016 McLaren 675LT, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/00-1-CxyfCHZV.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">McLaren</p>
+              <h3>675LT</h3>
+              <p class="car-det">2016 · 27,898 km · Orange · Automatic</p>
+              <p class="car-price">$418,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="lamborghini" data-more>
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26487759/2023-lamborghini-urus-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/10-0-CUdR875N.jpg" alt="2023 Lamborghini Urus S, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/10-1-BMMUNoao.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">Lamborghini</p>
+              <h3>Urus S</h3>
+              <p class="car-det">2023 · 28,600 km · Black · Automatic</p>
+              <p class="car-price">$408,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="lamborghini" data-more>
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26566385/2022-lamborghini-urus-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/01-0-CqJRJtlk.jpg" alt="2022 Lamborghini Urus, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/01-1-Dvj1n3sS.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">Lamborghini</p>
+              <h3>Urus</h3>
+              <p class="car-det">2022 · 5,750 km · Nero Helene · Automatic</p>
+              <p class="car-price">$398,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="other" data-more>
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26557056/2025-aston-martin-dbx-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/04-0-BfKy4R2-.jpg" alt="2025 Aston Martin DBX 707, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/04-1-D-HEwGkU.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">Aston Martin</p>
+              <h3>DBX 707</h3>
+              <p class="car-det">2025 · 7,491 km · Buckinghamshire Green · Automatic</p>
+              <p class="car-price">$398,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="other" data-more>
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26512343/1998-subaru-impreza-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/06-0-_SXdQViK.jpg" alt="1998 Subaru Impreza WRX 22B STI GC8 22B, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/06-1-DUd7yUlv.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">Subaru</p>
+              <h3>Impreza WRX 22B STI GC8 22B</h3>
+              <p class="car-det">1998 · 187,395 km · Blue</p>
+              <p class="car-price">$398,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="ferrari" data-more>
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26438530/2021-ferrari-roma-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/17-0-B9bEzoH_.jpg" alt="2021 Ferrari Roma, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/17-1-DJgHIl5B.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">Ferrari</p>
+              <h3>Roma</h3>
+              <p class="car-det">2021 · 10,574 km · Rosso Corsa · Automatic</p>
+              <p class="car-price">$358,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="porsche" data-more>
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26457879/2023-porsche-911-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/15-0-DDxE76Wl.jpg" alt="2023 Porsche 911, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/15-1-CrU9KQUm.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">Porsche</p>
+              <h3>911</h3>
+              <p class="car-det">2023 · 4,570 km · GT Silver · Sports Automatic Dual Clutch</p>
+              <p class="car-price">$298,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="mclaren" data-more>
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26361525/2022-mclaren-gt-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/23-0-DDnsFSdU.jpg" alt="2022 McLaren GT, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/23-1-b4E3g_bm.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">McLaren</p>
+              <h3>GT</h3>
+              <p class="car-det">2022 · 13,800 km · Blade Silver · Automatic</p>
+              <p class="car-price">$288,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="ferrari" data-more>
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26439097/2017-ferrari-california-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/16-0-Bm-e-iu1.jpg" alt="2017 Ferrari California T, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/16-1-Du-v-7ns.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">Ferrari</p>
+              <h3>California T</h3>
+              <p class="car-det">2017 · 25,765 km · Grigio Silverstone · Automatic</p>
+              <p class="car-price">$228,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="other" data-more>
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26437908/2025-mercedes-benz-g450d-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/18-0-Gf6tM7MQ.jpg" alt="2025 Mercedes-Benz G450d, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/18-1-CiRyZPBi.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">Mercedes-Benz</p>
+              <h3>G450d</h3>
+              <p class="car-det">2025 · 6,671 km · Obsidian Black Metallic · Sports Automatic</p>
+              <p class="car-price">$218,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="porsche" data-more>
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26458284/2023-porsche-taycan-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/14-0-DusF4Hr_.jpg" alt="2023 Porsche Taycan, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/14-1-CZi2tAto.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">Porsche</p>
+              <h3>Taycan</h3>
+              <p class="car-det">2023 · 10,200 km · Ice Grey · Automatic</p>
+              <p class="car-price">$198,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="other" data-more>
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26565767/2023-mercedes-benz-gle63-amg-s-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/03-0-Cnh7WN4u.jpg" alt="2023 Mercedes-Benz GLE63 AMG S, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/03-1-CUlp8NJm.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">Mercedes-Benz</p>
+              <h3>GLE63 AMG S</h3>
+              <p class="car-det">2023 · 39,338 km · Obsidian Black · Sports Automatic</p>
+              <p class="car-price">$168,880</p>
+            </a>
+          </li>
+          <li class="car" data-make="other" data-more>
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26416296/2025-bmw-m3-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/20-0-CqkDkQQH.jpg" alt="2025 BMW M3 Competition G81 LCI, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/20-1-D5n9zgch.jpg" alt="" aria-hidden="true" /></div>
+              <p class="car-make">BMW</p>
+              <h3>M3 Competition G81 LCI</h3>
+              <p class="car-det">2025 · 9,800 km · M Brooklyn Grey · Automatic</p>
+              <p class="car-price">$154,880</p>
+            </a>
+          </li>
+          <li class="car sold" data-make="rolls" data-more>
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26495452/2020-rolls-royce-cullinan-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/09-0-CkU9nhnx.jpg" alt="2020 Rolls-Royce Cullinan Black Badge RR31, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/09-1-DYqxm7UM.jpg" alt="" aria-hidden="true" /><span class="tag">Sold</span></div>
+              <p class="car-make">Rolls-Royce</p>
+              <h3>Cullinan Black Badge RR31</h3>
+              <p class="car-det">2020 · 32,500 km · Diamond Black</p>
+              <p class="car-price">$588,880</p>
+            </a>
+          </li>
+          <li class="car sold" data-make="ferrari" data-more>
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26474746/2018-ferrari-488-gtb-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/12-0-DWgSfnx4.jpg" alt="2018 Ferrari 488 GTB, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/12-1-DWwc29-h.jpg" alt="" aria-hidden="true" /><span class="tag">Sold</span></div>
+              <p class="car-make">Ferrari</p>
+              <h3>488 GTB</h3>
+              <p class="car-det">2018 · 41,500 km · Rosso Corsa · Automatic</p>
+              <p class="car-price">$398,880</p>
+            </a>
+          </li>
+          <li class="car sold" data-make="lamborghini" data-more>
+            <a href="https://stock.scuderiagraziani.com/details/OAG-AD-26483307/2016-lamborghini-huracan-used" target="_blank" rel="noopener">
+              <div class="car-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/11-0-CJrNukmg.jpg" alt="2016 Lamborghini Huracan LP610-4, photographed in the showroom" /><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/11-1-Ds6rVg1G.jpg" alt="" aria-hidden="true" /><span class="tag">Sold</span></div>
+              <p class="car-make">Lamborghini</p>
+              <h3>Huracan LP610-4</h3>
+              <p class="car-det">2016 · 33,150 km · Grigio Lynx · Automatic</p>
+              <p class="car-price">$378,880</p>
+            </a>
+          </li>
+        </ul>
+        <div class="stock-foot">
+          <button class="btn" id="stockMore" type="button">Show all 24 cars</button>
+          <p>Every car photographed on the terrazzo at Crown Street. Prices ex government charges, as listed on
+            <a class="link" href="https://stock.scuderiagraziani.com/" target="_blank" rel="noopener">stock.scuderiagraziani.com</a></p>
+        </div>
+      </section>
+
+      <!-- Piazza: then and now -->
+      <section class="piazza" id="piazza">
+        <header class="head head-c">
+          <p class="eyebrow" data-r>Some things haven't changed</p>
+          <h2 data-r="1">Today the piazza remains</h2>
+        </header>
+        <div class="diptych">
+          <figure data-r>
+            <div class="ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/heritage-piazza-Bc2Pd5oH.jpg" alt="The original piazza-style showroom with granite terrazzo floor" /></div>
+            <figcaption><span>Then</span>The original piazza</figcaption>
+          </figure>
+          <figure data-r="2">
+            <div class="ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/showroom-floor-DOTu1jbR.jpg" alt="The showroom today: SLS, Huracan Spyder and F40 on the terrazzo" /></div>
+            <figcaption><span>Now</span>SLS, Huracan Spyder and F40 on the same terrazzo</figcaption>
+          </figure>
+        </div>
+        <blockquote class="quote" data-r>
+          <p>Living well is your best revenge.</p>
+          <cite>Tony Graziani</cite>
+        </blockquote>
+      </section>
+
+      <!-- Handovers -->
+      <section class="faces" aria-labelledby="facesTitle">
+        <header class="head head-row">
+          <div>
+            <p class="eyebrow" data-r>Handed over on this floor</p>
+            <h2 id="facesTitle" data-r="1">Familiar faces abound</h2>
+          </div>
+          <p class="aside" data-r="2">Aventadors, McLarens, GT3s, a Cobra, a 488, a G63. Over 25 years of handovers, every one on the terrazzo at Crown Street.</p>
+        </header>
+        <div class="faces-window">
+          <div class="faces-track" id="facesTrack">
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-aventador-sv-DAhRwy9U.jpg" alt="Lamborghini Aventador SV handover in the showroom" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-mclaren-570s-H7GuCNcU.jpg" alt="White McLaren with doors up, handover in the showroom" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-cobra-CKeFJVny.jpg" alt="Shelby Cobra handover in the showroom" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-488-RkAFrEsp.jpg" alt="Red Ferrari 488 handover" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-p1-Cp7i44IX.jpg" alt="McLaren wrapped in a red bow" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-g63-2VwMJ2jX.jpg" alt="Mercedes G63 handover" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-sv-family-yh5PnUZP.jpg" alt="Aventador SV with the Graziani family" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-huracan-BmLwI5M4.jpg" alt="White Lamborghini Huracan handover" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-vanquish-DK2qF-Oh.jpg" alt="Aston Martin Vanquish with a red bow" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-gt3-B2gYADG2.jpg" alt="Porsche 911 GT3 handover" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-bentayga-xzC5_NaV.jpg" alt="Bentley handover in the showroom" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-mclaren-650s-M0sni4yH.jpg" alt="Orange McLaren 650S handover" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-gt2-rwCrHbWx.jpg" alt="Yellow Porsche 911 GT2 handover outside the showroom" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-s63-DRMAVz6h.jpg" alt="Mercedes S63 coupe handover" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-aventador-white-B1gqItPs.jpg" alt="White Aventador handover" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-gt3-black-Bq4zaq8k.jpg" alt="Black Porsche 911 GT3 handover" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-c63-family-CQWZ3H2p.jpg" alt="Mercedes C63 handover with a family" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-db9-CMGnCnLM.jpg" alt="Aston Martin handover" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-cayenne-B5NEfHMK.jpg" alt="Porsche Cayenne in front of the SG wall" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-gt3rs-Cg1M929d.jpg" alt="Silver Porsche GT3 RS handover" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-mustang-B1xeqbX2.jpg" alt="Mustang handover" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-911-BzGXp_Cm.jpg" alt="Porsche 911 handover" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-cayenne-family-JlCXftz4.jpg" alt="White Porsche Cayenne handover" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-granturismo-BjfyNywt.jpg" alt="Maserati GranTurismo handover" /></figure>
+            <figure><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/handover-c63-Du6w2iSf.jpg" alt="Mercedes C63 handover" /></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clientele -->
+      <section class="clientele" id="clientele">
+        <blockquote class="quote quote-lead" data-r>
+          <p>I find it rewarding to be among the people who have invested in our product, and long to gather and share their experiences and enthusiasm.</p>
+          <cite>Tony Graziani</cite>
+        </blockquote>
+        <ul class="reviews">
+          <li data-r>
+            <p>I can't recall if this is the 5th or 6th transaction I've done with Tony over the past 25 years. What I do recall is each time I have purchased or sold every transaction has been a pleasure.</p>
+            <span>Greg G. · Google review</span>
+          </li>
+          <li data-r="1">
+            <p>As a family run business, they treat you like family rather than just another transaction. The car itself was absolute perfection, immaculate condition, exactly as described.</p>
+            <span>Julian L. · Porsche 991 GT3 RS</span>
+          </li>
+          <li data-r="2">
+            <p>Years later, the car is still every bit as good as the day I purchased it, which is a true testament to the quality of vehicles they offer.</p>
+            <span>Paul D. · Ferrari 430 Scuderia</span>
+          </li>
+          <li data-r>
+            <p>I visited Sydney last week and purchased a black 12Cilindri. Tony was amazing, no fuss and great to deal with. An absolute gentleman on the day and thereafter.</p>
+            <span>Kosta D. · Ferrari 12Cilindri</span>
+          </li>
+          <li data-r="1">
+            <p>Honest, friendly, and easy to deal with from start to finish. No pressure, no games, just a fair deal and great communication throughout.</p>
+            <span>Buroo K. · Google review</span>
+          </li>
+          <li data-r="2">
+            <p>Trustworthy, great communication and willing to go above and beyond. Thank you Stefania, Gianpaolo and Tony. You should be very proud of what you do.</p>
+            <span>Mark H. · Google review</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Services -->
+      <section class="services" id="services">
+        <div class="svc-intro">
+          <header class="head">
+            <p class="eyebrow" data-r>Prestige services</p>
+            <h2 data-r="1">Consign, sell or source</h2>
+          </header>
+          <p data-r="2">
+            Over the last 30 years we have procured considerable market knowledge of supercars, grown a customer database made
+            up of local and overseas buyers and developed a marketing know-how, to get you the best price for your car, all
+            while keeping you in control of the process.
+          </p>
+          <a class="btn" href="#enquire" data-topic="Consign my car" data-r="3">Get a valuation</a>
+        </div>
+        <ol class="steps" id="steps">
+          <li><span class="s-n">01</span><div><h3>Enquire</h3><p>Tell us the basics: year, make, model, and kilometres on the clock.</p></div></li>
+          <li><span class="s-n">02</span><div><h3>Valuation</h3><p>Team SG will contact you with an on-the-spot valuation, then arrange an inspection on a day and time that suits you.</p></div></li>
+          <li><span class="s-n">03</span><div><h3>Advertise</h3><p>Upon agreement of price, we commence marketing and showroom presentation, and keep you updated on our progress.</p></div></li>
+          <li><span class="s-n">04</span><div><h3>Sold</h3><p>As sad as it is, it's time to say goodbye. Sweetened with payment for the sale of your vehicle.</p></div></li>
+        </ol>
+        <div class="pair">
+          <a class="pair-card" href="#enquire" data-topic="Sell my car" data-r>
+            <div class="ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/detail-keys-E_POL-5A.jpg" alt="Lamborghini 50th Anniversario keys on a carbon wing" /></div>
+            <h3>Sell your car</h3>
+            <p>Sell your quality pre-loved motorcar. Simply let us do the work for you.</p>
+          </a>
+          <a class="pair-card" href="#enquire" data-topic="Source a car" data-r="2">
+            <div class="ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/sv-812-DJvHsULJ.jpg" alt="Ferrari 812 and Aventador SV parked in Sydney" /></div>
+            <h3>Source your car</h3>
+            <p>Buying your first or next motor vehicle. Talk with the team about the car, plus financing and insurance.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- Watches -->
+      <section class="watches" id="watches">
+        <div class="w-top">
+          <div class="w-copy">
+            <p class="eyebrow" data-r>Scuderia Watches</p>
+            <h2 data-r="1">Dream watch sourcing</h2>
+            <p data-r="2">
+              Built on a legacy that began in the 1980s through the world of exotic cars, Scuderia Graziani now extends its
+              passion into the realm of exceptional timepieces. Watches complement the world of cars, after all they both share
+              a unique language of precision, craftsmanship and heritage.
+            </p>
+            <p class="w-philo" data-r="3">
+              Exceptional watches, genuine value, delivered with transparency and long-term relationships at the core.
+              And, of course, always accompanied by good coffee.
+            </p>
+          </div>
+          <figure class="w-hero ph" data-r="1"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/w-daytona--zzs1eoB.jpg" alt="Rolex Daytona on its green presentation box" /></figure>
+        </div>
+
+        <header class="head head-row w-head">
+          <div>
+            <p class="eyebrow" data-r>Our 2026 collection</p>
+            <h2 data-r="1">Sixteen pieces, each vetted for authenticity</h2>
+          </div>
+          <div class="rail-nav" data-r="2">
+            <button type="button" id="wPrev" aria-label="Previous watches">Prev</button>
+            <button type="button" id="wNext" aria-label="Next watches">Next</button>
+          </div>
+        </header>
+        <div class="w-rail-wrap">
+          <ul class="w-rail" id="wRail">
+            <li class="watch">
+              <div class="w-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/dsc01074-copy_1-DQlNTiRt.webp" alt="2026 Patek Philippe Nautilus" /></div>
+              <p class="car-make">Patek Philippe</p>
+              <h3>Nautilus <span>2026</span></h3>
+              <p class="car-det">Hand-stitched calfskin strap · &#x27;Denim&#x27; opaline blue-grey dial</p>
+              <p class="car-price">$272,500 <small>incl. GST</small></p>
+            </li>
+            <li class="watch">
+              <div class="w-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/dsc00387-copy-2-8GKfxE4E.webp" alt="2024 Patek Philippe Nautilus" /></div>
+              <p class="car-make">Patek Philippe</p>
+              <h3>Nautilus <span>2024</span></h3>
+              <p class="car-det">Stainless steel bracelet · Blue horizontal embossed dial</p>
+              <p class="car-price">$242,000 <small>incl. GST</small></p>
+            </li>
+            <li class="watch">
+              <div class="w-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/dsc00724-copy-2-1-CdeleOI3.webp" alt="2018 Audemars Piguet Royal Oak &#x27;Jumbo&#x27; Extra-Thin" /></div>
+              <p class="car-make">Audemars Piguet</p>
+              <h3>Royal Oak &#x27;Jumbo&#x27; Extra-Thin <span>2018</span></h3>
+              <p class="car-det">39mm · Rose gold · Blue Petite Tapisserie dial</p>
+              <p class="car-price">$165,000 <small>incl. GST</small></p>
+            </li>
+            <li class="watch">
+              <div class="w-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/dsc00651-copy-2-wpjPlpl3.webp" alt="2023 Patek Philippe Aquanaut" /></div>
+              <p class="car-make">Patek Philippe</p>
+              <h3>Aquanaut <span>2023</span></h3>
+              <p class="car-det">Midnight blue composite strap · Blue embossed dial</p>
+              <p class="car-price">$137,000 <small>incl. GST</small></p>
+            </li>
+            <li class="watch">
+              <div class="w-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/dsc09737-copy-4-Dw3RaJnq.webp" alt="2017 Audemars Piguet Royal Oak Chronograph" /></div>
+              <p class="car-make">Audemars Piguet</p>
+              <h3>Royal Oak Chronograph <span>2017</span></h3>
+              <p class="car-det">41mm · Rose gold bracelet · Brown Grande Tapisserie dial</p>
+              <p class="car-price">$135,000 <small>incl. GST</small></p>
+            </li>
+            <li class="watch">
+              <div class="w-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/dsc00548-copy-2-CEtcVyPV.webp" alt="2025 Rolex Daytona" /></div>
+              <p class="car-make">Rolex</p>
+              <h3>Daytona <span>2025</span></h3>
+              <p class="car-det">40mm · Yellow gold bracelet · &quot;John Mayer&quot; green sunburst dial</p>
+              <p class="car-price">$132,000 <small>incl. GST</small></p>
+            </li>
+            <li class="watch">
+              <div class="w-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/dsc00710-copy-2-D37kl0g7.webp" alt="2020 Audemars Piguet Royal Oak" /></div>
+              <p class="car-make">Audemars Piguet</p>
+              <h3>Royal Oak <span>2020</span></h3>
+              <p class="car-det">41mm · Rose gold bracelet · Black Grande Tapisserie dial</p>
+              <p class="car-price">$125,000 <small>incl. GST</small></p>
+            </li>
+            <li class="watch">
+              <div class="w-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/dsc00964-copy-C5hfY6a4.webp" alt="2018 Patek Philippe Aquanaut" /></div>
+              <p class="car-make">Patek Philippe</p>
+              <h3>Aquanaut <span>2018</span></h3>
+              <p class="car-det">Black composite strap · Embossed black tropical dial</p>
+              <p class="car-price">$105,000 <small>incl. GST</small></p>
+            </li>
+            <li class="watch">
+              <div class="w-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/dsc00325-copy-2-DUecyI-W.webp" alt="2023 Rolex Day-Date" /></div>
+              <p class="car-make">Rolex</p>
+              <h3>Day-Date <span>2023</span></h3>
+              <p class="car-det">40mm · Presidential yellow gold bracelet · Black dial, diamond markers</p>
+              <p class="car-price">$96,000 <small>incl. GST</small></p>
+            </li>
+            <li class="watch">
+              <div class="w-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/dsc00595-copy-2-DG4HDadO.webp" alt="2021 Urwerk UR-105 TTH" /></div>
+              <p class="car-make">Urwerk</p>
+              <h3>UR-105 TTH <span>2021</span></h3>
+              <p class="car-det">Vulcarbon strap, DLC buckle · Limited to 12 pieces</p>
+              <p class="car-price">$88,000 <small>incl. GST</small></p>
+            </li>
+            <li class="watch">
+              <div class="w-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/dsc00724-copy-rJyG2NQV.webp" alt="2024 Rolex Daytona" /></div>
+              <p class="car-make">Rolex</p>
+              <h3>Daytona <span>2024</span></h3>
+              <p class="car-det">40mm · Rose gold Oyster bracelet · Black index dial</p>
+              <p class="car-price">$82,000 <small>incl. GST</small></p>
+            </li>
+            <li class="watch">
+              <div class="w-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/dsc01085-copy-2-Df9SfJ_C.webp" alt="2019 Rolex Daytona" /></div>
+              <p class="car-make">Rolex</p>
+              <h3>Daytona <span>2019</span></h3>
+              <p class="car-det">40mm · Oysterflex strap · Black &quot;Paul Newman&quot; dial</p>
+              <p class="car-price">$60,000 <small>incl. GST</small></p>
+            </li>
+            <li class="watch">
+              <div class="w-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/dsc00112-copy-2-UmYJ4PDu.webp" alt="2022 Rolex Sky-Dweller" /></div>
+              <p class="car-make">Rolex</p>
+              <h3>Sky-Dweller <span>2022</span></h3>
+              <p class="car-det">42mm · Oysterflex strap · Champagne index dial</p>
+              <p class="car-price">$55,000 <small>incl. GST</small></p>
+            </li>
+            <li class="watch">
+              <div class="w-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/dsc06308-copy-IWLJeeUB.webp" alt="2005 Panerai Ferrari Granturismo Chronograph" /></div>
+              <p class="car-make">Panerai</p>
+              <h3>Ferrari Granturismo Chronograph <span>2005</span></h3>
+              <p class="car-det">45mm · Black rubber strap · Black grid pattern dial</p>
+              <p class="car-price">$33,000 <small>incl. GST</small></p>
+            </li>
+            <li class="watch">
+              <div class="w-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/dsc01670-copy-2-RkHrKUt_.webp" alt="2020 Rolex Datejust" /></div>
+              <p class="car-make">Rolex</p>
+              <h3>Datejust <span>2020</span></h3>
+              <p class="car-det">41mm · Two tone Jubilee · Black diamond dial</p>
+              <p class="car-price">$23,000 <small>incl. GST</small></p>
+            </li>
+            <li class="watch">
+              <div class="w-ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/dsc09737-copy-3-DDxpTIyS.webp" alt="2019 Rolex Datejust" /></div>
+              <p class="car-make">Rolex</p>
+              <h3>Datejust <span>2019</span></h3>
+              <p class="car-det">41mm · Steel Jubilee · Grey diamond dial</p>
+              <p class="car-price">$23,000 <small>incl. GST</small></p>
+            </li>
+          </ul>
+        </div>
+
+        <ul class="promise">
+          <li data-r><span>01</span>Every timepiece is meticulously vetted for authenticity, quality and provenance, complete with original documentation and verified history.</li>
+          <li data-r="1"><span>02</span>Ongoing support after purchase, through a network of trusted partners for servicing, maintenance and warranty.</li>
+          <li data-r="2"><span>03</span>An established network across Australia and internationally, to discreetly source even the rarest pieces.</li>
+          <li data-r="3"><span>04</span>100% authenticity guaranteed. If not, your money back.</li>
+        </ul>
+
+        <div class="w-svc">
+          <a class="pair-card" href="#enquire" data-topic="Watches" data-r>
+            <div class="ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/w-consign-1KlQUDXk.jpg" alt="Rolex GMT-Master II on green" /></div>
+            <h3>Consign a watch</h3>
+            <p>We manage the entire process on your behalf, from marketing and client engagement to negotiation and final delivery, to achieve the strongest possible outcome.</p>
+          </a>
+          <a class="pair-card" href="#enquire" data-topic="Watches" data-r="1">
+            <div class="ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/w-sell-XruHpBtU.jpg" alt="Richard Mille on red" /></div>
+            <h3>Sell a watch</h3>
+            <p>Immediate purchase options with competitive, market-based valuations. Transparent, efficient and seamless from start to finish.</p>
+          </a>
+          <a class="pair-card" href="#enquire" data-topic="Watches" data-r="2">
+            <div class="ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/w-source-C_ihUC8b.jpg" alt="Patek Philippe Nautilus on the wrist" /></div>
+            <h3>Source a watch</h3>
+            <p>Not in the collection? Our sourcing team draws on a global network of collectors, dealers and suppliers to find it.</p>
+          </a>
+        </div>
+        <p class="w-call" data-r>
+          Life's too short. Buy your dream watch. <a href="tel:+61411590041">0411 590 041</a>
+          <span>By appointment only. Watches are not kept on site.</span>
+        </p>
+      </section>
+
+      <!-- Galleria -->
+      <section class="galleria" id="galleria">
+        <figure class="g-main ph" data-r><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/performante-BE_tHqoF.jpg" alt="Huracan Performante in front of automotive artwork on the showroom wall" /></figure>
+        <div class="g-copy">
+          <p class="eyebrow" data-r>Galleria Graziani</p>
+          <h2 data-r="1">Art for the driven</h2>
+          <p data-r="2">
+            A collaboration with Art+ Gallery in Potts Point brings automoda to the showroom: colourful, distinctive works by
+            international artists RioCam and Manu Campa, turning the walls into a celebration of automotive artistry.
+          </p>
+          <p data-r="3">
+            Have a special car you would love to see immortalised? We are registering interest ahead of RioCam and Manu Campa's
+            visits in 2026.
+          </p>
+          <a class="link" href="#enquire" data-topic="Galleria art" data-r="4">Register interest</a>
+          <figure class="g-side ph" data-r="2"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/starlight-DJe9tNEY.jpg" alt="Rolls-Royce starlight headliner" /></figure>
+        </div>
+      </section>
+
+      <!-- Venue -->
+      <section class="venue" id="venue">
+        <img class="venue-bg" loading="lazy" src="/mock-scuderia-graziani-v2/assets/venue-night-HfA6TSnh.jpg" alt="An evening event on the showroom floor among the cars" />
+        <div class="venue-copy">
+          <p class="eyebrow" data-r>Venue hire</p>
+          <h2 data-r="1">Granite terrazzo flooring, bathed in motoring history</h2>
+          <p data-r="2">
+            Within arm's length of Sydney CBD, the showroom is the ideal venue for corporate events. Imagine hosting an event
+            surrounded by performance, luxury and highly sought after collectable cars.
+          </p>
+          <a class="btn" href="#enquire" data-topic="Venue hire" data-r="3">Book your next function</a>
+        </div>
+      </section>
+
+      <!-- Team -->
+      <section class="team" id="team">
+        <header class="head head-c">
+          <p class="eyebrow" data-r>"Scuderia" means team</p>
+          <h2 data-r="1">Team SG</h2>
+          <p class="aside" data-r="2">Tony is joined by his two children, Stefania and Gianpaolo, who both bring a unique direction to the dealership.</p>
+        </header>
+        <div class="people">
+          <article class="person" data-r>
+            <div class="ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/team-tony-DwzBhoCt.jpg" alt="Tony Graziani" /></div>
+            <h3>Tony Graziani</h3>
+            <p class="role">Director</p>
+            <a href="tel:+61411389938">+61 411 389 938</a>
+          </article>
+          <article class="person" data-r="1">
+            <div class="ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/team-gianpaolo-YgaiOyd6.jpg" alt="Gianpaolo Graziani" /></div>
+            <h3>Gianpaolo Graziani</h3>
+            <p class="role">Senior Sales Manager</p>
+            <a href="tel:+61411590041">+61 411 590 041</a>
+          </article>
+          <article class="person" data-r="2">
+            <div class="ph"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/team-stefania-B9JbbBEx.jpg" alt="Stefania Graziani" /></div>
+            <h3>Stefania Graziani</h3>
+            <p class="role">Operations &amp; Marketing</p>
+            <a href="tel:+61411590040">+61 411 590 040</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Visit -->
+      <section class="visit" id="visit">
+        <div class="visit-info">
+          <p class="eyebrow" data-r>Don't just drive, make a statement</p>
+          <h2 data-r="1">Visit the showroom</h2>
+          <dl class="details" data-r="2">
+            <div><dt>Address</dt><dd>90-94 Crown Street<br />Woolloomooloo NSW 2011</dd></div>
+            <div><dt>Hours</dt><dd>Monday to Saturday, 9am to 6pm<br />Sunday &amp; public holidays closed</dd></div>
+            <div><dt>Telephone</dt><dd><a href="tel:1300080388">1300 080 388</a></dd></div>
+          </dl>
+          <a class="link" href="https://maps.google.com/?q=90-94+Crown+Street+Woolloomooloo+NSW+2011" rel="noopener" data-r="3">Directions</a>
+          <figure class="visit-ph ph" data-r="3"><img loading="lazy" src="/mock-scuderia-graziani-v2/assets/facade-saturday-Y2q1uADD.jpg" alt="The Crown Street frontage on a Saturday, cars lined up outside" /></figure>
+        </div>
+        <form class="enquire" id="enquire" data-r="1" onsubmit="event.preventDefault(); this.classList.add('sent');">
+          <p class="eyebrow">Send an enquiry</p>
+          <label class="full">Topic
+            <select id="topic" name="topic">
+              <option>Buying a car</option>
+              <option>Consign my car</option>
+              <option>Sell my car</option>
+              <option>Source a car</option>
+              <option>Venue hire</option>
+              <option>Watches</option>
+              <option>Galleria art</option>
+            </select>
+          </label>
+          <label>Full name<input name="name" autocomplete="name" required /></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" /></label>
+          <label class="full">Email<input name="email" type="email" autocomplete="email" required /></label>
+          <label class="full">Message<textarea name="message" rows="2"></textarea></label>
+          <div class="full form-end">
+            <button class="btn" type="submit">Send enquiry</button>
+            <p class="sent-msg">Demo only. On the real site this goes straight to Team SG.</p>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="foot-mark">
+        <img src="/mock-scuderia-graziani-v2/assets/sg-badge-Z4-yTLQi.svg" alt="" width="44" height="44" />
+        <img src="/mock-scuderia-graziani-v2/assets/wordmark-white-CdQFP9cj.svg" alt="Scuderia Graziani" width="180" height="24" />
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="#floor">The showroom</a>
+        <a href="#stock">Stock</a>
+        <a href="#floor" data-drive-one>Drive one</a>
+        <a href="#clientele">Clientele</a>
+        <a href="#services">Consign</a>
+        <a href="#watches">Watches</a>
+        <a href="#galleria">Galleria</a>
+        <a href="#venue">Venue</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <div class="foot-legal">
+        <p>AG Family Enterprises Pty Ltd T/As Scuderia Graziani Cars &amp; Lifestyle, MD097919. 90-94 Crown St, Woolloomooloo NSW 2011.</p>
+        <p>Scuderia Watches: GPG Family Enterprises Pty Ltd &amp; SYDA Pty Ltd T/As Scuderia Watches.</p>
+        <p class="disclaimer">Unofficial concept redesign. Not affiliated with this business. We built this as a pitch.</p>
+        <p>
+          Showroom bay built from Scuderia Graziani's own photos (v2: one car at a time, lighting baked). 3D vehicles are concept display models, not
+          current stock. Stock, watch and showroom photos are Scuderia Graziani's own. 3D models (CC BY 4.0, via Sketchfab): "2021 Ducati Panigale V4 SP" by Gratisphile · "Ferrari SF90 XX"
+          by vecarz · "2020 Lamborghini Aventador SVJ Roadster" by Ddiaz Design · "Ferrari F40" by Black Snow · "Porsche GT3 RS"
+          by Black Snow · "McLaren 765LT" by Zain Jafar · "Ferrari 458 Italia" by vicent091036 (three.js examples). Paint colours changed on some. The Amalfi coast road, cliffs and sea are procedural and stylised, not a survey of the real road. Rock, grass, asphalt, plaster and stone wall textures: Poly Haven (CC0).
+        </p>
+      </div>
+    </footer>
+
+  </body>
+</html>
