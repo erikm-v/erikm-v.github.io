@@ -1,0 +1,80 @@
+{
+ "cars": {
+  "svj": {
+   "start": "svj-start.mp3",
+   "idle": "svj-idle.mp3",
+   "revs": [
+    "svj-rev1.mp3",
+    "svj-rev2.mp3",
+    "svj-rev3.mp3"
+   ],
+   "loop": [
+    0.12,
+    8.12
+   ],
+   "lap": 0.4,
+   "source": "a Lamborghini recorded at a dealer (model not stated)",
+   "credit": [
+    {
+     "name": "Lambo idle and rev.mp3",
+     "by": "cheesepuff",
+     "url": "https://freesound.org/s/112075/",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "lambo rev.mp3",
+     "by": "cheesepuff",
+     "url": "https://freesound.org/s/112076/",
+     "licence": "CC0 1.0"
+    }
+   ]
+  },
+  "f40": {
+   "start": "f40-start.mp3",
+   "idle": "f40-idle.mp3",
+   "revs": [
+    "f40-rev1.mp3",
+    "f40-rev2.mp3",
+    "f40-rev3.mp3"
+   ],
+   "loop": [
+    0.12,
+    6.62
+   ],
+   "lap": 0.4,
+   "idleGain": 2.0,
+   "source": "a Ferrari 360 Spider (a Ferrari V8, not an F40)",
+   "credit": [
+    {
+     "name": "Ferrari 360 Spider - engine sound",
+     "by": "PritzProductions",
+     "url": "https://freesound.org/s/241083/",
+     "licence": "CC0 1.0"
+    }
+   ]
+  },
+  "ducati": {
+   "start": "ducati-start.mp3",
+   "idle": "ducati-idle.mp3",
+   "revs": [
+    "ducati-rev1.mp3",
+    "ducati-rev2.mp3",
+    "ducati-rev3.mp3"
+   ],
+   "loop": [
+    0.12,
+    4.22
+   ],
+   "lap": 0.4,
+   "source": "a Ducati Panigale V4",
+   "credit": [
+    {
+     "name": "Ducati Panigale V4.wav",
+     "by": "rsn267",
+     "url": "https://freesound.org/s/584115/",
+     "licence": "CC0 1.0"
+    }
+   ]
+  }
+ }
+}
