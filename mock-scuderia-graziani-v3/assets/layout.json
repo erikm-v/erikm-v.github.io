@@ -85,6 +85,7 @@
   },
   "paint_materials": {
     "svj": "A_CAR_PAINT",
-    "f40": "material"
+    "f40": "material",
+    "countach": "CARO"
   }
 }
